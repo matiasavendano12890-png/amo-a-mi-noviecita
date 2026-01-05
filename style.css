@@ -1,0 +1,115 @@
+:root {
+    --bg: #fce4ec;
+    --env-tab: #f8bbd0;
+    --env-body: #f06292;
+    --heart: #d81b60;
+}
+
+body {
+    background-color: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Georgia', serif;
+}
+
+.envelope-wrapper {
+    position: relative;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    background-color: var(--env-tab);
+    border-radius: 0 0 10px 10px;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    border-top: 130px solid transparent;
+    border-left: 160px solid var(--env-body);
+    border-right: 160px solid var(--env-body);
+    border-bottom: 100px solid var(--env-body);
+    bottom: 0;
+    border-radius: 0 0 10px 10px;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 120px solid var(--env-tab);
+    transform-origin: top;
+    z-index: 6;
+    transition: transform 0.5s ease;
+}
+
+.envelope-wrapper.flap .flap {
+    transform: rotateX(180deg);
+}
+
+.letter {
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+    width: 300px;
+    height: 200px;
+    background-color: white;
+    padding: 15px;
+    box-sizing: border-box;
+    transition: transform 0.7s ease;
+    z-index: 4;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow: hidden; /* Mantiene el texto dentro */
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-120px);
+    height: 280px; /* Se hace un poco más grande al subir */
+}
+
+.letter-content {
+    height: 100%;
+    overflow-y: auto; /* Permite bajar para leer todo el texto */
+    font-size: 13px;
+    line-height: 1.6;
+    color: #444;
+    padding-right: 5px;
+}
+
+/* Scrollbar bonito para la carta */
+.letter-content::-webkit-scrollbar {
+    width: 4px;
+}
+.letter-content::-webkit-scrollbar-thumb {
+    background: var(--env-body);
+    border-radius: 10px;
+}
+
+.reset {
+    position: fixed;
+    bottom: 40px;
+    width: 100%;
+    text-align: center;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 0 10px;
+    background-color: var(--heart);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
